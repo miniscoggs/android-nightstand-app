@@ -1,0 +1,3 @@
+# LF everywhere, so the formatter agrees on Windows and CI; batch files need CRLF.
+* text=auto eol=lf
+*.bat text eol=crlf
