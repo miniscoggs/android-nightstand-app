@@ -44,10 +44,13 @@ enum class RestingEdge {
     UNKNOWN
 }
 
-/** Which long edge is down for a gravity vector in device sensor coordinates. */
+/**
+ * Which long edge is down for a gravity vector in device sensor coordinates. The axis pointing up
+ * reads positive, so a positive x means the right edge is up and the left edge is down.
+ */
 fun restingEdge(x: Float, y: Float, z: Float): RestingEdge = when {
     !isRestingOnLongEdge(x, y, z) -> RestingEdge.NONE
-    x > 0f -> RestingEdge.LEFT // the axis pointing up reads positive, so the right edge is up
+    x > 0f -> RestingEdge.LEFT
     else -> RestingEdge.RIGHT
 }
 
