@@ -1,0 +1,42 @@
+# Builds a debug-signed APK from a version tag and publishes it as a GitHub pre-release for testing on a phone.
+# Each run signs with a new throwaway debug key, so uninstall the previous pre-release before installing the next.
+name: prerelease
+
+on:
+  push:
+    tags: ['v*-*'] # pre-release versions only, eg v0.1.0-alpha.1
+
+permissions:
+  contents: write # creates the release
+
+concurrency:
+  group: prerelease-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Test and build
+        run: ./gradlew testDebugUnitTest assembleDebug
+
+      - name: Publish the pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          apk="nightstand-$TAG.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$apk"
+          (gh release view "$TAG" > /dev/null 2>&1 && gh release upload "$TAG" "$apk" --clobber) ||
+            gh release create "$TAG" "$apk" --verify-tag --prerelease --title "Nightstand $TAG" \
+              --notes "Debug-signed test build. Uninstall any earlier Nightstand build before installing."

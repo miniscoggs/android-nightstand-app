@@ -24,6 +24,10 @@ Run the full check (formatting, Detekt, lint, unit tests and a debug build):
 .\scripts\verify.ps1
 ```
 
+## Test builds
+
+Pushing a pre-release tag such as `v0.1.0-alpha.1` builds a debug-signed APK and attaches it to a GitHub pre-release. Uninstall the previous test build before installing a new one, because each is signed with a different key.
+
 ## Enable it on the phone
 
 Open Nightstand and tap **Open screen saver settings**. Choose Nightstand as the screen saver and set it to start while charging. The screen saver starts once the screen times out while the phone is charging, not as soon as it is plugged in. Back in the app, make sure **Nightstand mode** is on.
