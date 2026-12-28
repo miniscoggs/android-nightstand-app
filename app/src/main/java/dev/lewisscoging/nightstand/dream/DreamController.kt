@@ -6,6 +6,7 @@ import dev.lewisscoging.nightstand.clock.resolveUse24Hour
 import dev.lewisscoging.nightstand.clock.toClockStyle
 import dev.lewisscoging.nightstand.core.BurnInOffset
 import dev.lewisscoging.nightstand.core.NowProvider
+import dev.lewisscoging.nightstand.core.RestingEdge
 import dev.lewisscoging.nightstand.core.burnInOffset
 import dev.lewisscoging.nightstand.core.isWithinWindow
 import dev.lewisscoging.nightstand.core.toMinutesOfDay
@@ -29,6 +30,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -57,7 +59,7 @@ class DreamController(
     private val nowProvider: NowProvider,
     private val systemIs24Hour: () -> Boolean,
     private val datePattern: () -> String,
-    orientation: Flow<Boolean>
+    restingEdges: Flow<RestingEdge>
 ) {
     private val latestSettings: StateFlow<NightstandSettings?> =
         settings.stateIn(scope, SharingStarted.Eagerly, null)
@@ -98,18 +100,28 @@ class DreamController(
 
     // Orientation is collected only while it can open the gate, so the sensor stays off while
     // disabled or outside the window. Each subscription starts closed until the first reading.
-    val tapsAllowed: StateFlow<Boolean> = gateInputs
+    private val gateEdge: StateFlow<RestingEdge> = gateInputs
         .flatMapLatest { inputs ->
             when {
-                !inputs.enabled || !inputs.inWindow -> flowOf(false)
-                !inputs.requireLandscape -> flowOf(true)
-                else -> orientation.onStart { emit(false) }
+                !inputs.enabled || !inputs.inWindow -> flowOf(RestingEdge.NONE)
+                !inputs.requireLandscape -> flowOf(RestingEdge.UNKNOWN)
+                else -> restingEdges.onStart { emit(RestingEdge.NONE) }
             }
-        }.stateIn(scope, SharingStarted.Eagerly, false)
+        }.stateIn(scope, SharingStarted.Eagerly, RestingEdge.NONE)
+
+    val tapsAllowed: StateFlow<Boolean> = gateEdge
+        .map { edge -> edge != RestingEdge.NONE }
+        .stateIn(scope, SharingStarted.Eagerly, false)
 
     init {
         scope.launch {
-            tapsAllowed.collect { allowed -> if (!allowed) hideClock() }
+            gateEdge.collect { edge ->
+                if (edge == RestingEdge.NONE) {
+                    hideClock() // keeps the last edge so the clock does not turn while fading out
+                } else {
+                    mutableUiState.update { state -> state.copy(restingEdge = edge) }
+                }
+            }
         }
         scope.launch {
             loadedSettings.collect { currentSettings ->

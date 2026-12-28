@@ -1,6 +1,7 @@
 package dev.lewisscoging.nightstand.dream
 
 import dev.lewisscoging.nightstand.core.NowProvider
+import dev.lewisscoging.nightstand.core.RestingEdge
 import dev.lewisscoging.nightstand.settings.NightstandSettings
 import java.time.Instant
 import java.time.ZoneId
@@ -39,7 +40,7 @@ class DreamControllerDstTest {
             },
             systemIs24Hour = { true },
             datePattern = { DATE_PATTERN },
-            orientation = MutableStateFlow(true)
+            restingEdges = MutableStateFlow(RestingEdge.LEFT)
         )
 
         init {

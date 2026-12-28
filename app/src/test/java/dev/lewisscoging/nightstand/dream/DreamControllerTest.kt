@@ -5,6 +5,7 @@ import dev.lewisscoging.nightstand.clock.BACKGROUND_OFF_ARGB
 import dev.lewisscoging.nightstand.clock.TEXT_RED_ARGB
 import dev.lewisscoging.nightstand.core.BurnInOffset
 import dev.lewisscoging.nightstand.core.NowProvider
+import dev.lewisscoging.nightstand.core.RestingEdge
 import dev.lewisscoging.nightstand.core.burnInOffset
 import dev.lewisscoging.nightstand.settings.BackgroundColor
 import dev.lewisscoging.nightstand.settings.ClockFont
@@ -36,9 +37,9 @@ class DreamControllerTest {
         testScope: TestScope,
         initialSettings: NightstandSettings,
         systemIs24Hour: Boolean,
-        initialOrientation: Boolean?
+        initialEdge: RestingEdge?
     ) {
-        val orientation = MutableStateFlow(initialOrientation) // null: no stable reading yet
+        val orientation = MutableStateFlow(initialEdge) // null: no stable reading yet
         var orientationSubscriptions = 0
         val settings = MutableStateFlow(initialSettings)
         val visibilityChanges = mutableListOf<Pair<Long, Boolean>>()
@@ -55,7 +56,7 @@ class DreamControllerTest {
             },
             systemIs24Hour = { systemIs24Hour },
             datePattern = { TEST_DATE_PATTERN },
-            orientation = orientation.filterNotNull().onStart { orientationSubscriptions++ }
+            restingEdges = orientation.filterNotNull().onStart { orientationSubscriptions++ }
         )
 
         init {
@@ -75,8 +76,8 @@ class DreamControllerTest {
     private fun TestScope.fixture(
         settings: NightstandSettings = NightstandSettings(),
         systemIs24Hour: Boolean = true,
-        orientationOk: Boolean? = true
-    ) = Fixture(this, settings, systemIs24Hour, orientationOk)
+        edge: RestingEdge? = RestingEdge.LEFT
+    ) = Fixture(this, settings, systemIs24Hour, edge)
 
     private fun timeTextAt(hourFormat: HourFormat, systemIs24Hour: Boolean): String {
         var timeText = ""
@@ -264,7 +265,7 @@ class DreamControllerTest {
 
     @Test
     fun orientationAloneDisablesTaps() = runTest {
-        val fixture = fixture(orientationOk = false)
+        val fixture = fixture(edge = RestingEdge.NONE)
         fixture.controller.onTap()
         assertFalse(fixture.controller.tapsAllowed.value)
         assertFalse(fixture.controller.uiState.value.clockVisible)
@@ -285,7 +286,7 @@ class DreamControllerTest {
 
     @Test
     fun orientationIsNeverSubscribedWhenLandscapeIsNotRequired() = runTest {
-        val fixture = fixture(NightstandSettings(requireLandscape = false), orientationOk = false)
+        val fixture = fixture(NightstandSettings(requireLandscape = false), edge = RestingEdge.NONE)
         advanceTimeBy(60_000)
         runCurrent()
         assertTrue(fixture.controller.tapsAllowed.value)
@@ -340,7 +341,7 @@ class DreamControllerTest {
 
     @Test
     fun requiringLandscapeBlocksTapsUntilTheFirstReading() = runTest {
-        val fixture = fixture(NightstandSettings(requireLandscape = false), orientationOk = null)
+        val fixture = fixture(NightstandSettings(requireLandscape = false), edge = null)
         fixture.controller.onTap()
         assertTrue(fixture.controller.uiState.value.clockVisible)
         fixture.settings.value = fixture.settings.value.copy(requireLandscape = true)
@@ -349,7 +350,7 @@ class DreamControllerTest {
         assertFalse(fixture.controller.uiState.value.clockVisible)
         fixture.controller.onTap()
         assertFalse(fixture.controller.uiState.value.clockVisible)
-        fixture.orientation.value = true
+        fixture.orientation.value = RestingEdge.LEFT
         runCurrent()
         assertTrue(fixture.controller.tapsAllowed.value)
     }
@@ -359,13 +360,34 @@ class DreamControllerTest {
         val fixture = fixture()
         fixture.controller.onTap()
         advanceTimeBy(5_000)
-        fixture.orientation.value = false
+        fixture.orientation.value = RestingEdge.NONE
         runCurrent()
         assertFalse(fixture.controller.uiState.value.clockVisible)
-        fixture.orientation.value = true
+        fixture.orientation.value = RestingEdge.LEFT
         advanceTimeBy(60_000)
         runCurrent()
         assertEquals(listOf(0L to false, 0L to true, 5_000L to false), fixture.visibilityChanges)
+    }
+
+    @Test
+    fun clockKeepsItsEdgeWhileFadingOutAndTakesTheNextOne() = runTest {
+        val fixture = fixture(edge = RestingEdge.LEFT)
+        fixture.controller.onTap()
+        fixture.orientation.value = RestingEdge.NONE
+        runCurrent()
+        assertFalse(fixture.controller.uiState.value.clockVisible)
+        assertEquals(RestingEdge.LEFT, fixture.controller.uiState.value.restingEdge)
+        fixture.orientation.value = RestingEdge.RIGHT
+        runCurrent()
+        assertEquals(RestingEdge.RIGHT, fixture.controller.uiState.value.restingEdge)
+    }
+
+    @Test
+    fun clockIsNotTiedToAnEdgeWhenLandscapeIsNotRequired() = runTest {
+        val fixture = fixture()
+        fixture.settings.value = fixture.settings.value.copy(requireLandscape = false)
+        runCurrent()
+        assertEquals(RestingEdge.UNKNOWN, fixture.controller.uiState.value.restingEdge)
     }
 
     @Test

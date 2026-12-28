@@ -1,6 +1,7 @@
 package dev.lewisscoging.nightstand.dream
 
 import dev.lewisscoging.nightstand.core.NowProvider
+import dev.lewisscoging.nightstand.core.RestingEdge
 import dev.lewisscoging.nightstand.settings.HourFormat
 import dev.lewisscoging.nightstand.settings.NightstandSettings
 import java.time.Instant
@@ -29,9 +30,9 @@ class DreamControllerSettingsChangeTest {
         private val testScope: TestScope,
         initialSettings: NightstandSettings,
         systemIs24Hour: Boolean,
-        initialOrientation: Boolean
+        initialEdge: RestingEdge
     ) {
-        val orientation = MutableStateFlow(initialOrientation)
+        val orientation = MutableStateFlow(initialEdge)
         val settings = MutableStateFlow(initialSettings)
         val visibilityChanges = mutableListOf<Pair<Long, Boolean>>()
         var nowCalls = 0
@@ -47,7 +48,7 @@ class DreamControllerSettingsChangeTest {
             },
             systemIs24Hour = { systemIs24Hour },
             datePattern = { TEST_DATE_PATTERN },
-            orientation = orientation
+            restingEdges = orientation
         )
 
         val visible: Boolean get() = controller.uiState.value.clockVisible
@@ -79,8 +80,8 @@ class DreamControllerSettingsChangeTest {
     private fun TestScope.fixture(
         settings: NightstandSettings = ALWAYS_ON,
         systemIs24Hour: Boolean = true,
-        orientationOk: Boolean = true
-    ) = Fixture(this, settings, systemIs24Hour, orientationOk)
+        edge: RestingEdge = RestingEdge.LEFT
+    ) = Fixture(this, settings, systemIs24Hour, edge)
 
     private fun TestScope.advanceAndSettle(millis: Long) {
         advanceTimeBy(millis)
@@ -176,7 +177,7 @@ class DreamControllerSettingsChangeTest {
     fun requiringLandscapeWhileNotOnTheLongEdgeHidesImmediately() = runTest {
         val fixture = fixture(
             ALWAYS_ON.copy(requireLandscape = false),
-            orientationOk = false
+            edge = RestingEdge.NONE
         )
         fixture.tapAndSettle()
         assertTrue(fixture.visible)
@@ -200,7 +201,7 @@ class DreamControllerSettingsChangeTest {
 
     @Test
     fun droppingTheLandscapeRequirementReallowsTaps() = runTest {
-        val fixture = fixture(orientationOk = false)
+        val fixture = fixture(edge = RestingEdge.NONE)
         fixture.tapAndSettle()
         assertFalse(fixture.visible)
         fixture.change { it.copy(requireLandscape = false) }

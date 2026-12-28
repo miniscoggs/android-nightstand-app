@@ -71,6 +71,37 @@ class OrientationMathTest {
         assertFalse(isRestingOnLongEdge(MIN_GRAVITY_MAGNITUDE / 2, 0f, 0f))
 
     @Test
+    fun restingEdgeNamesTheEdgeThatIsDown() {
+        assertEquals(RestingEdge.LEFT, restingEdge(g, 0f, 0f))
+        assertEquals(RestingEdge.RIGHT, restingEdge(-g, 0f, 0f))
+        assertEquals(RestingEdge.NONE, restingEdge(0f, g, 0f))
+    }
+
+    @Test
+    fun portraitLockedDisplayIsTurnedToReadUpright() {
+        assertEquals(1, quarterTurnsToUpright(RestingEdge.LEFT, displayRotation = 0))
+        assertEquals(3, quarterTurnsToUpright(RestingEdge.RIGHT, displayRotation = 0))
+    }
+
+    @Test
+    fun displayAlreadyRotatedByTheSystemIsNotTurnedAgain() {
+        assertEquals(0, quarterTurnsToUpright(RestingEdge.LEFT, displayRotation = 1))
+        assertEquals(0, quarterTurnsToUpright(RestingEdge.RIGHT, displayRotation = 3))
+    }
+
+    @Test
+    fun displayLockedToTheOppositeLandscapeIsTurnedHalfway() {
+        assertEquals(2, quarterTurnsToUpright(RestingEdge.LEFT, displayRotation = 3))
+        assertEquals(2, quarterTurnsToUpright(RestingEdge.RIGHT, displayRotation = 1))
+    }
+
+    @Test
+    fun unknownEdgeIsNeverTurned() = (0..3).forEach { rotation ->
+        assertEquals(0, quarterTurnsToUpright(RestingEdge.UNKNOWN, rotation))
+        assertEquals(0, quarterTurnsToUpright(RestingEdge.NONE, rotation))
+    }
+
+    @Test
     fun lowPassKeepsAlphaOfThePreviousValue() =
         assertEquals(8.2f, lowPass(10f, 1f, LOW_PASS_ALPHA), 1e-5f)
 

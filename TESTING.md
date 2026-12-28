@@ -80,7 +80,7 @@ Defaults: 15 s timeout, inside the window, phone on its stand.
 | 3.3 | Tap, wait about 10 s, tap again while the clock is Visible. | The timer restarts: the clock hides 15 s after the second tap, not the first. | | | |
 | 3.4 | Send 20 rapid taps (`adb shell input tap 540 1170` in a loop). | The clock shows and hides once, one timeout after the last tap; logcat shows no duplicate tickers, errors or crashes. | | | |
 | 3.5 | Start and stop the dream 3 times, then check `adb logcat -d *:W` for the app's PID. | No crash, no "ViewTreeLifecycleOwner not found", no app warnings or errors. | | | |
-| 3.6 | **[hands-on]** Turn auto-rotate off, put the phone on its stand resting on a long edge, and tap. | The clock reads upright along the long edge, not sideways. | | | |
+| 3.6 | **[hands-on]** Turn auto-rotate off, put the phone on its stand resting on a long edge, and tap. Repeat on the other long edge, then on both with auto-rotate on. | The clock reads upright along the long edge every time, not sideways or upside down. | | | |
 
 ### Exits
 

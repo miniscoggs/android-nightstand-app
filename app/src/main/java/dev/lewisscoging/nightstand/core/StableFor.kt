@@ -13,5 +13,5 @@ const val ORIENTATION_STABLE_MS = 1000L
  * [distinctUntilChanged] drops the repeat that a flicker away and back would otherwise emit.
  */
 @OptIn(FlowPreview::class)
-fun Flow<Boolean>.stableFor(ms: Long): Flow<Boolean> =
+fun <T> Flow<T>.stableFor(ms: Long): Flow<T> =
     distinctUntilChanged().debounce(ms).distinctUntilChanged()

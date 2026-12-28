@@ -17,6 +17,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import dev.lewisscoging.nightstand.clock.ClockFace
+import dev.lewisscoging.nightstand.core.quarterTurnsToUpright
 import dev.lewisscoging.nightstand.core.systemNowProvider
 import dev.lewisscoging.nightstand.settings.SettingsRepository
 import dev.lewisscoging.nightstand.settings.settingsDataStore
@@ -50,8 +51,8 @@ class NightstandDreamService : DreamService() {
             nowProvider = systemNowProvider,
             systemIs24Hour = { DateFormat.is24HourFormat(this) },
             datePattern = { DateFormat.getBestDateTimePattern(Locale.getDefault(), DATE_SKELETON) },
-            orientation = OrientationMonitor(getSystemService(SensorManager::class.java))
-                .restingOnLongEdge()
+            restingEdges = OrientationMonitor(getSystemService(SensorManager::class.java))
+                .restingEdges()
         )
         val composeView = ComposeView(this).apply { setContent { DreamContent(controller) } }
         listOf(composeView, window.decorView).forEach { view ->
@@ -86,6 +87,7 @@ class NightstandDreamService : DreamService() {
 @Composable
 private fun DreamContent(controller: DreamController, modifier: Modifier = Modifier) {
     val uiState by controller.uiState.collectAsStateWithLifecycle()
+    val displayRotation = rememberDisplayRotation()
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -96,7 +98,10 @@ private fun DreamContent(controller: DreamController, modifier: Modifier = Modif
             visible = uiState.clockVisible,
             timeText = uiState.timeText,
             dateText = uiState.dateText,
-            style = uiState.style
+            style = uiState.style,
+            modifier = Modifier.quarterTurns(
+                quarterTurnsToUpright(uiState.restingEdge, displayRotation)
+            )
         )
     }
 }
