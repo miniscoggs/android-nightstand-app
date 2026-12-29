@@ -48,9 +48,15 @@ class AodStateTest {
     }
 
     @Test
-    fun otherStatesKeepTheChosenTimes() {
+    fun aodOnAllDayTurnsNightstandOff() {
+        val settings = NightstandSettings(startTime = 1, endTime = 2).withAodHours(AodState.On)
+        assertFalse(settings.enabled)
+    }
+
+    @Test
+    fun aodOffOrUnknownChangesNothing() {
         val settings = NightstandSettings(startTime = 1, endTime = 2)
-        listOf(AodState.Unknown, AodState.Off, AodState.On).forEach { aod ->
+        listOf(AodState.Unknown, AodState.Off).forEach { aod ->
             assertEquals(settings, settings.withAodHours(aod))
         }
     }

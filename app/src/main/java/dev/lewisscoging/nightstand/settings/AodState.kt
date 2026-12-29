@@ -31,10 +31,12 @@ fun aodStateOf(mode: Int?, tapToShow: Int?, startMinutes: Int?, endMinutes: Int?
 val AodState.locksTimes: Boolean
     get() = this is AodState.On || this is AodState.Scheduled
 
-/** With AOD on a schedule, Nightstand runs in the hours AOD is off; otherwise nothing changes. */
-fun NightstandSettings.withAodHours(aod: AodState): NightstandSettings =
-    if (aod is AodState.Scheduled) {
-        copy(startTime = aod.endMinutes, endTime = aod.startMinutes)
-    } else {
-        this
-    }
+/**
+ * Keeps Nightstand to the hours AOD is off: an AOD schedule hands over its off hours, and AOD on
+ * all day leaves Nightstand off.
+ */
+fun NightstandSettings.withAodHours(aod: AodState): NightstandSettings = when (aod) {
+    is AodState.Scheduled -> copy(startTime = aod.endMinutes, endTime = aod.startMinutes)
+    AodState.On -> copy(enabled = false)
+    AodState.Off, AodState.Unknown -> this
+}
