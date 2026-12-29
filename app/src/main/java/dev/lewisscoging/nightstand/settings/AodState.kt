@@ -20,15 +20,10 @@ sealed interface AodState {
 /** Interprets the raw Samsung settings; null means missing or unreadable. */
 fun aodStateOf(mode: Int?, tapToShow: Int?, startMinutes: Int?, endMinutes: Int?): AodState = when {
     mode == null -> AodState.Unknown
-
     mode == AOD_MODE_OFF -> AodState.Off
-
     tapToShow == AOD_TAP_TO_SHOW -> AodState.On
-
     startMinutes == null || endMinutes == null || startMinutes == endMinutes -> AodState.On
-
     startMinutes !in MINUTE_OF_DAY_RANGE || endMinutes !in MINUTE_OF_DAY_RANGE -> AodState.On
-
     else -> AodState.Scheduled(startMinutes, endMinutes)
 }
 
