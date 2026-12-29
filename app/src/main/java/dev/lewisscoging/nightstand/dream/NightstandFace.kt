@@ -14,10 +14,9 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.lewisscoging.nightstand.R
 import dev.lewisscoging.nightstand.clock.ClockFace
+import dev.lewisscoging.nightstand.clock.ClockTexts
 import dev.lewisscoging.nightstand.core.quarterTurnsToUpright
 import dev.lewisscoging.nightstand.core.systemNowProvider
 import dev.lewisscoging.nightstand.settings.activeSettings
@@ -25,7 +24,6 @@ import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 
 private const val DATE_SKELETON = "EEEdMMM"
-private const val DETAIL_SEPARATOR = "  \u00B7  " // a middle dot between the date and the alarm
 
 /** Builds the clock logic shared by the screen saver and the power-button clock. */
 internal fun nightstandController(context: Context, scope: CoroutineScope) = DreamController(
@@ -51,10 +49,6 @@ internal fun NightstandFace(
     val uiState by controller.uiState.collectAsStateWithLifecycle()
     val displayRotation = rememberDisplayRotation()
     val currentOnExit by rememberUpdatedState(onExit)
-    val alarmLabel = uiState.alarmText?.let { stringResource(R.string.clock_alarm, it) }
-    val detailText = listOfNotNull(uiState.dateText, alarmLabel)
-        .joinToString(DETAIL_SEPARATOR)
-        .ifEmpty { null }
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -68,8 +62,7 @@ internal fun NightstandFace(
     ) {
         ClockFace(
             visible = uiState.clockVisible,
-            timeText = uiState.timeText,
-            detailText = detailText,
+            texts = ClockTexts(uiState.timeText, uiState.dateText, uiState.alarmText),
             style = uiState.style,
             modifier = Modifier.quarterTurns(
                 quarterTurnsToUpright(uiState.restingEdge, displayRotation)

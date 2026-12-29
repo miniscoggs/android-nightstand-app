@@ -30,7 +30,7 @@
     <string name="settings_aod_scheduled_summary">These are the hours Always On Display is off. Turn it off to choose your own times.</string>
     <string name="notice_open_settings">Open settings</string>
     <string name="notice_allow">Allow</string>
-    <string name="clock_alarm">Alarm %1$s</string>
+    <string name="clock_alarm">Alarm</string>
     <string name="settings_enabled_title">Nightstand mode</string>
     <string name="settings_enabled_summary">Tap to show or hide the clock, double tap for the lock screen</string>
     <string name="settings_save_failed">Could not save the setting. Try again.</string>

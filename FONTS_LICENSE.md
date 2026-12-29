@@ -9,12 +9,12 @@ Nightstand bundles two fonts in `app/src/main/res/font/`. Both are licensed unde
 - Source: https://github.com/keshikan/DSEG/releases/tag/v0.46 (`fonts-DSEG_v046.zip`)
 - Copyright: Copyright (c) 2020, keshikan (https://www.keshikan.net), with Reserved Font Name "DSEG".
 
-## BUBBLE: Varela Round Regular
+## BUBBLE: Fredoka Bold
 
-- File: `app/src/main/res/font/clock_bubble.ttf` (renamed from `VarelaRound-Regular.ttf`)
-- Version: Regular (weight 400) as published in Google Fonts, built from upstream commit `9bb2c89690095dd41f0f74d4954d3196eeaed68e` of https://github.com/m4rc1e/Varela-Round-Hebrew
-- Source: https://github.com/google/fonts/tree/main/ofl/varelaround
-- Copyright: Copyright 2023 The Varela Round Project Authors (https://github.com/alefalefalef/Varela-Round-Hebrew/), with Reserved Font Names 'Varela' and 'Varela Round'.
+- File: `app/src/main/res/font/clock_bubble.ttf`
+- Version: a fixed Bold copy (weight 700, width 100) made with fontTools from the variable font `Fredoka[wdth,wght].ttf` as published in Google Fonts, built from upstream commit `35c584ff23450c9bcdf8819706e12fcdeefe1712` of https://github.com/googlefonts/Fredoka-One. This is a Modified Version under the licence; the font declares no Reserved Font Name.
+- Source: https://github.com/google/fonts/tree/main/ofl/fredoka
+- Copyright: Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
 
 ## SIL Open Font License, Version 1.1
 
