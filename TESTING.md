@@ -56,7 +56,7 @@ Fill in Result (`Pass` / `Fail`), Date and Notes as each item is run. Note which
 | # | Steps | Expected | Result | Date | Notes |
 |---|---|---|---|---|---|
 | 1.1 | Open the launcher. | A "Nightstand" icon (amber crescent and star) is listed; the themed-icon mode shows the monochrome layer. | | | |
-| 1.2 | Open Nightstand from the launcher. | The settings screen opens with the "Set up the screen saver" card at the top, showing the menu path and option label. | | | |
+| 1.2 | Open Nightstand from the launcher. | The top banner says whether Nightstand is the screen saver. It has a button to the screen saver settings only when something is left to do, and "Version" at the bottom shows the build and, when tapped, the setup check. | | | |
 | 1.3 | Tap "Open screen saver settings" on the card. | The One UI screen saver page opens (or Display settings if that page is missing). | | | |
 | 1.4 | **[hands-on]** Follow the menu path on the screen saver page, select Nightstand, and set it to start "While charging". | Nightstand is listed and can be selected; the option saves. | | | |
 | 1.5 | **[hands-on]** Tap the gear icon next to Nightstand on the screen saver page. | The Nightstand settings screen opens. | | | |
@@ -66,7 +66,7 @@ Fill in Result (`Pass` / `Fail`), Date and Notes as each item is run. Note which
 | # | Steps | Expected | Result | Date | Notes |
 |---|---|---|---|---|---|
 | 2.1 | Plug in the charger, leave the phone untouched, wait for the system screen timeout. | The dream starts after the timeout (not on plug-in), showing the background only, with no clock. | | | |
-| 2.1a | **[hands-on]** Repeat 2.1 with Always On Display off, always on, on tap and on a schedule. After each, open Nightstand. | "Last started" in the screen saver check shows the time of the test, and the Always On Display line matches the phone's setting. | | | |
+| 2.1a | **[hands-on]** Repeat 2.1 with Always On Display off, always on, on tap and on a schedule. After each, open Nightstand. | "Last started" in the setup check (tap "Version") shows the time of the test, and the Always On Display line matches the phone's setting. | | | |
 | 2.1c | Set Always On Display to always or tap to show, then start Nightstand by screen saver and by power button. | Taps do nothing and the power button only turns the screen off; the app says Nightstand stays off. | | | |
 | 2.1b | Leave the dream running for ten minutes, then tap. | The clock shows, not the lock screen. | | | |
 | 2.2 | Unplug the charger and wait for the screen timeout. | The dream does not start; the screen turns off normally. | | | |

@@ -5,11 +5,21 @@
     <string name="settings_setup_title">Set up the screen saver</string>
     <string name="settings_setup_steps">1. Open %1$s.\n2. Choose Nightstand as the screen saver.\n3. Set it to start %2$s.</string>
     <string name="settings_setup_timing_note">Nightstand starts once the screen times out while the phone is charging, not as soon as you plug it in.</string>
+    <string name="settings_setup_ready_title">Nightstand is your screen saver</string>
+    <string name="settings_setup_not_selected_title">Nightstand is not your screen saver</string>
+    <string name="settings_setup_not_selected_text">Choose Nightstand in the phone\'s screen saver settings and set it to start %1$s.</string>
+    <string name="settings_setup_off_title">The screen saver is turned off</string>
+    <string name="settings_setup_off_text">Turn it on in the phone\'s screen saver settings, with Nightstand chosen.</string>
+    <string name="settings_setup_not_on_charge_title">Check when the screen saver starts</string>
+    <string name="settings_setup_not_on_charge_text">The phone does not seem set to start it while charging. Set it to start %1$s.</string>
+    <string name="settings_setup_power_button_note">The power button opens Nightstand without it.</string>
+    <string name="settings_version_title">Version</string>
+    <string name="settings_version_action">Show or hide the setup check</string>
     <string name="settings_setup_open_button">Open screen saver settings</string>
     <!-- provisional One UI wording until the real path and label are confirmed on the phone -->
     <string name="setup_screen_saver_menu_path">Settings &gt; Display &gt; Screen saver</string>
     <string name="setup_while_charging_label">\"While charging\"</string>
-    <string name="status_title">Screen saver check</string>
+    <string name="status_title">Setup check</string>
     <string name="status_screen_saver_on">Screen saver on: %1$s</string>
     <string name="status_nightstand_selected">Nightstand selected: %1$s</string>
     <string name="status_starts_on_charge">Starts while charging: %1$s</string>

@@ -13,6 +13,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -66,6 +67,7 @@ private fun SettingsContent(
     snackbarHostState: SnackbarHostState,
     modifier: Modifier = Modifier
 ) {
+    var showCheck by rememberSaveable { mutableStateOf(false) }
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) },
@@ -74,8 +76,9 @@ private fun SettingsContent(
         // The body stays empty until storage is read, so controls never flip from the defaults.
         if (settings == null) return@Scaffold
         LazyColumn(contentPadding = innerPadding) {
-            item { SetupCard() }
-            item { StatusCard(status = phoneStatus) }
+            item {
+                SetupCard(setup = phoneStatus.screenSaverSetup, powerButton = settings.powerButton)
+            }
             item {
                 SwitchRow(
                     title = stringResource(R.string.settings_enabled_title),
@@ -95,6 +98,8 @@ private fun SettingsContent(
                 onUpdate = onUpdate
             )
             appearanceSection(settings = settings, onUpdate = onUpdate)
+            item { VersionRow(onClick = { showCheck = !showCheck }) }
+            if (showCheck) item { StatusCard(status = phoneStatus) }
         }
     }
 }

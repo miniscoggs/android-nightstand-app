@@ -43,7 +43,8 @@ android {
         minSdk { version = release(31) }
         targetSdk { version = release(37) }
         versionCode = 1
-        versionName = "1.0.0"
+        // Test builds pass their tag, so the app can show which one is installed.
+        versionName = providers.gradleProperty("versionName").orNull ?: "1.0.0"
     }
 
     signingConfigs {
