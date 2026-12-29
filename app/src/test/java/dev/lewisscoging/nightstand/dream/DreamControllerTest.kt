@@ -147,6 +147,22 @@ class DreamControllerTest {
     }
 
     @Test
+    fun showWhenAllowedWaitsForTheGateThenShowsOnce() = runTest {
+        val fixture = fixture(edge = null)
+        fixture.controller.showWhenAllowed()
+        runCurrent()
+        assertFalse(fixture.controller.uiState.value.clockVisible)
+        fixture.orientation.value = RestingEdge.LEFT
+        runCurrent()
+        assertTrue(fixture.controller.uiState.value.clockVisible)
+        fixture.orientation.value = RestingEdge.NONE
+        runCurrent()
+        fixture.orientation.value = RestingEdge.LEFT
+        runCurrent()
+        assertFalse(fixture.controller.uiState.value.clockVisible)
+    }
+
+    @Test
     fun withinHoursIgnoresHowThePhoneRests() = runTest {
         val fixture = fixture(edge = RestingEdge.NONE)
         assertTrue(fixture.controller.withinHours.first())

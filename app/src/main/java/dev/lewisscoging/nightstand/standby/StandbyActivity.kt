@@ -33,6 +33,7 @@ class StandbyActivity : ComponentActivity() {
         }
         NightstandSession.closeClock = closeClock
         val controller = nightstandController(this, lifecycleScope)
+        controller.showWhenAllowed() // the power button asked for the time, so no tap is needed
         lifecycleScope.launch { controller.withinHours.collect { keepScreenOn(it) } }
         setContent { NightstandFace(controller, onExit = ::close) }
     }

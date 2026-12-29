@@ -99,7 +99,7 @@ Turn "Start with the power button" on, grant both permissions, and stay inside t
 
 | # | Steps | Expected | Result | Date | Notes |
 |---|---|---|---|---|---|
-| 4a.1 | **[hands-on]** Charging and on a long edge, press the power button. | The screen goes off and Nightstand opens black within about 2 s; a tap shows the clock. | | | |
+| 4a.1 | **[hands-on]** Charging and on a long edge, press the power button. | The screen goes off and Nightstand opens within about 2 s and the clock shows by itself about a second later, then hides after the timeout. | | | |
 | 4a.2 | Press the power button again. | The screen goes off and stays off. | | | |
 | 4a.3 | **[hands-on]** Press the power button while holding the phone, then put it on its stand within a minute. | Nightstand opens once the phone has rested for about a second. | | | |
 | 4a.4 | Press the power button while the screen saver is showing. | The screen goes off and stays off. | | | |
