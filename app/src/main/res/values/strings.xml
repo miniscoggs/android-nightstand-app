@@ -24,9 +24,10 @@
     <string name="status_aod_off">Off</string>
     <string name="status_aod_on">On</string>
     <string name="status_aod_scheduled">On a schedule</string>
-    <string name="settings_aod_lock_title">Controlled by Always On Display</string>
-    <string name="settings_aod_lock_on">Always On Display is on all day, so Nightstand stays off. Give it a schedule or turn it off. Tap to open the settings.</string>
-    <string name="settings_aod_lock_scheduled">Nightstand runs in the hours Always On Display is off. Turn it off to choose your own times. Tap to open the settings.</string>
+    <string name="settings_aod_on_title">Nightstand will have no effect</string>
+    <string name="settings_aod_on_summary">Always On Display is on all day. Give it a schedule and Nightstand will run in its off hours, or turn it off to choose your own times. Tap to open the settings.</string>
+    <string name="settings_aod_scheduled_title">Nightstand runs from %1$s to %2$s</string>
+    <string name="settings_aod_scheduled_summary">These are the hours Always On Display is off. Turn it off to choose your own times. Tap to open the settings.</string>
     <string name="settings_enabled_title">Nightstand mode</string>
     <string name="settings_enabled_summary">Tap to show or hide the clock, double tap for the lock screen</string>
     <string name="settings_save_failed">Could not save the setting. Try again.</string>

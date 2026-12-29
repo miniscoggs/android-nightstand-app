@@ -12,6 +12,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import dev.lewisscoging.nightstand.R
+import dev.lewisscoging.nightstand.clock.formatClock
+import dev.lewisscoging.nightstand.core.minutesOfDayToLocalTime
 import dev.lewisscoging.nightstand.settings.components.ClickableRow
 import dev.lewisscoging.nightstand.settings.components.SectionHeader
 import dev.lewisscoging.nightstand.settings.components.SliderRow
@@ -69,17 +71,27 @@ fun LazyListScope.behaviourSection(
     }
 }
 
-/** Says why the times are locked and opens the page where Always On Display can be turned off. */
+/** Says what Always On Display allows and opens the page where it can be changed. */
 @Composable
 private fun AodLockRow(aod: AodState, modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val is24Hour = systemIs24Hour()
+    val scheduled = aod as? AodState.Scheduled
     ClickableRow(
-        title = stringResource(R.string.settings_aod_lock_title),
+        title = if (scheduled != null) {
+            stringResource(
+                R.string.settings_aod_scheduled_title,
+                formatClock(minutesOfDayToLocalTime(scheduled.endMinutes), is24Hour),
+                formatClock(minutesOfDayToLocalTime(scheduled.startMinutes), is24Hour)
+            )
+        } else {
+            stringResource(R.string.settings_aod_on_title)
+        },
         summary = stringResource(
-            if (aod is AodState.Scheduled) {
-                R.string.settings_aod_lock_scheduled
+            if (scheduled != null) {
+                R.string.settings_aod_scheduled_summary
             } else {
-                R.string.settings_aod_lock_on
+                R.string.settings_aod_on_summary
             }
         ),
         onClick = { openAodSettings(context) },
