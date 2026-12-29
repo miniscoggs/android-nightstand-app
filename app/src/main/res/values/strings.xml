@@ -28,7 +28,7 @@
     <string name="settings_aod_lock_on">Turn Always On Display off to change these times. Tap to open the settings.</string>
     <string name="settings_aod_lock_scheduled">Nightstand runs in the hours Always On Display is off. Turn it off to choose your own times. Tap to open the settings.</string>
     <string name="settings_enabled_title">Nightstand mode</string>
-    <string name="settings_enabled_summary">Show the clock when you tap the screen saver</string>
+    <string name="settings_enabled_summary">Tap to show or hide the clock, double tap for the lock screen</string>
     <string name="settings_save_failed">Could not save the setting. Try again.</string>
     <string name="settings_behaviour_header">Behaviour</string>
     <string name="settings_start_time_title">Start time</string>
@@ -43,6 +43,15 @@
     </plurals>
     <string name="settings_require_landscape_title">Require landscape</string>
     <string name="settings_require_landscape_summary">Only respond to taps while the phone rests on a long edge</string>
+    <string name="settings_power_button_header">Power button</string>
+    <string name="settings_power_button_title">Start with the power button</string>
+    <string name="settings_power_button_summary">While charging in your set hours, pressing the power button opens Nightstand. Press it again to turn the screen off.</string>
+    <string name="settings_allow_on_top_title">Permission needed: appear on top</string>
+    <string name="settings_allow_on_top_summary">Lets Nightstand open over the lock screen. If it is greyed out, open App info for Nightstand, tap the three dots and allow restricted settings first.</string>
+    <string name="settings_allow_background_title">Permission needed: run in the background</string>
+    <string name="settings_allow_background_summary">Lets Nightstand start when you plug in the charger. Nothing runs when the phone is not charging.</string>
+    <string name="standby_channel_name">Charging</string>
+    <string name="standby_notification_title">Nightstand is ready while charging</string>
     <string name="settings_appearance_header">Appearance</string>
     <string name="settings_hour_format_title">Clock format</string>
     <string name="settings_hour_format_system">System</string>

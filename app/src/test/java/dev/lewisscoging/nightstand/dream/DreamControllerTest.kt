@@ -18,6 +18,7 @@ import java.time.ZonedDateTime
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
@@ -119,30 +120,39 @@ class DreamControllerTest {
     }
 
     @Test
-    fun secondTapMovesTheHide() = runTest {
+    fun secondTapHidesTheClock() = runTest {
         val fixture = fixture()
         fixture.controller.onTap()
         advanceTimeBy(10_000)
         fixture.controller.onTap()
         advanceTimeBy(60_000)
         runCurrent()
-        assertEquals(listOf(0L to false, 0L to true, 25_000L to false), fixture.visibilityChanges)
+        assertEquals(listOf(0L to false, 0L to true, 10_000L to false), fixture.visibilityChanges)
     }
 
     @Test
-    fun rapidTapsGiveExactlyOneHide() = runTest {
+    fun aClockShownAgainGetsItsFullTimeout() = runTest {
         val fixture = fixture()
-        repeat(20) {
-            fixture.controller.onTap()
-            advanceTimeBy(100)
-        }
-        val lastTapTime = 1_900L
-        advanceTimeBy(60_000)
+        fixture.controller.onTap()
+        advanceTimeBy(10_000)
+        fixture.controller.onTap()
+        advanceTimeBy(1_000)
+        fixture.controller.onTap()
+        advanceTimeBy(14_999)
         runCurrent()
-        assertEquals(
-            listOf(0L to false, 0L to true, lastTapTime + 15_000 to false),
-            fixture.visibilityChanges
-        )
+        assertTrue(fixture.controller.uiState.value.clockVisible)
+        advanceTimeBy(1)
+        runCurrent()
+        assertFalse(fixture.controller.uiState.value.clockVisible)
+    }
+
+    @Test
+    fun withinHoursIgnoresHowThePhoneRests() = runTest {
+        val fixture = fixture(edge = RestingEdge.NONE)
+        assertTrue(fixture.controller.withinHours.first())
+        fixture.settings.value = fixture.settings.value.copy(enabled = false)
+        runCurrent()
+        assertFalse(fixture.controller.withinHours.first())
     }
 
     @Test

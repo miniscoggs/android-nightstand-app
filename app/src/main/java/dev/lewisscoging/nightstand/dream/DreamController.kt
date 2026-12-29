@@ -49,8 +49,8 @@ internal fun millisUntilNextMinute(now: ZonedDateTime): Long =
     MILLIS_PER_MINUTE - now.second * MILLIS_PER_SECOND - now.get(ChronoField.MILLI_OF_SECOND)
 
 /**
- * Framework-free dream logic: shows the clock on tap while every gate is open, ticks it each
- * second while visible and hides it after the configured timeout or as soon as a gate closes.
+ * Framework-free clock logic: a tap shows the clock while every gate is open and another hides it.
+ * It ticks each second while visible and also hides after the timeout or as soon as a gate closes.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class DreamController(
@@ -98,6 +98,11 @@ class DreamController(
             )
         }.distinctUntilChanged()
 
+    /** Whether Nightstand is on and inside its hours, whatever way the phone is resting. */
+    val withinHours: Flow<Boolean> = gateInputs
+        .map { inputs -> inputs.enabled && inputs.inWindow }
+        .distinctUntilChanged()
+
     // Orientation is collected only while it can open the gate, so the sensor stays off while
     // disabled or outside the window. Each subscription starts closed until the first reading.
     private val gateEdge: StateFlow<RestingEdge> = gateInputs
@@ -134,6 +139,10 @@ class DreamController(
 
     fun onTap() {
         if (!tapsAllowed.value) return
+        if (mutableUiState.value.clockVisible) {
+            hideClock()
+            return
+        }
         val now = nowProvider.now()
         showTime(now)
         tickJob?.cancel()

@@ -3,11 +3,12 @@ package dev.lewisscoging.nightstand.settings
 import android.content.ComponentName
 import android.content.ContentResolver
 import android.content.Context
-import android.os.BatteryManager
+import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
 import dev.lewisscoging.nightstand.dream.DreamLog
 import dev.lewisscoging.nightstand.dream.NightstandDreamService
+import dev.lewisscoging.nightstand.standby.isPluggedIn
 
 private const val TAG = "PhoneStatus"
 
@@ -30,6 +31,8 @@ data class PhoneStatus(
     val nightstandSelected: Boolean?,
     val startsOnCharge: Boolean?,
     val charging: Boolean,
+    val canAppearOnTop: Boolean,
+    val canRunInBackground: Boolean,
     val lastStartedMillis: Long?,
     val lastStoppedMillis: Long?
 )
@@ -47,7 +50,10 @@ fun readPhoneStatus(context: Context): PhoneStatus {
             components.split(',').any { ComponentName.unflattenFromString(it) == nightstand }
         },
         startsOnCharge = resolver.secureSetting(SCREENSAVER_ON_CHARGE)?.let { it == SETTING_ON },
-        charging = context.getSystemService(BatteryManager::class.java).isCharging,
+        charging = isPluggedIn(context),
+        canAppearOnTop = Settings.canDrawOverlays(context),
+        canRunInBackground = context.getSystemService(PowerManager::class.java)
+            .isIgnoringBatteryOptimizations(context.packageName),
         lastStartedMillis = dreamLog.lastStartedMillis,
         lastStoppedMillis = dreamLog.lastStoppedMillis
     )

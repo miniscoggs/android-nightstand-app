@@ -22,6 +22,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.lewisscoging.nightstand.R
 import dev.lewisscoging.nightstand.settings.components.SwitchRow
+import dev.lewisscoging.nightstand.standby.ChargingWatch
 
 /** Applies a change to the settings, eg `onUpdate { it.copy(showDate = true) }`. */
 typealias SettingsUpdate = (transform: (NightstandSettings) -> NightstandSettings) -> Unit
@@ -38,6 +39,9 @@ fun SettingsScreen(
     LifecycleResumeEffect(context) {
         phoneStatus = readPhoneStatus(context)
         onPauseOrDispose {}
+    }
+    LaunchedEffect(context, settings, phoneStatus) {
+        settings?.let { ChargingWatch.sync(context, it) }
     }
     val snackbarHostState = remember { SnackbarHostState() }
     val saveFailedMessage = stringResource(R.string.settings_save_failed)
@@ -83,6 +87,11 @@ private fun SettingsContent(
             behaviourSection(
                 settings = settings.withAodHours(phoneStatus.aod),
                 aod = phoneStatus.aod,
+                onUpdate = onUpdate
+            )
+            powerButtonSection(
+                settings = settings,
+                phoneStatus = phoneStatus,
                 onUpdate = onUpdate
             )
             appearanceSection(settings = settings, onUpdate = onUpdate)

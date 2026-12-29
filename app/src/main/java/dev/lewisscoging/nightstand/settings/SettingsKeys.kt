@@ -21,6 +21,7 @@ object SettingsKeys {
     val CLOCK_BRIGHTNESS = floatPreferencesKey("clock_brightness")
     val SHOW_DATE = booleanPreferencesKey("show_date")
     val BURN_IN_SHIFT = booleanPreferencesKey("burn_in_shift")
+    val POWER_BUTTON = booleanPreferencesKey("power_button")
 }
 
 /** Missing values and unknown enum names fall back to the defaults; out-of-range values are clamped. */
@@ -36,7 +37,8 @@ fun Preferences.toNightstandSettings(): NightstandSettings = NightstandSettings(
     backgroundColor = enumByName(this[SettingsKeys.BACKGROUND_COLOR], DEFAULT_BACKGROUND_COLOR),
     clockBrightness = this[SettingsKeys.CLOCK_BRIGHTNESS] ?: DEFAULT_CLOCK_BRIGHTNESS,
     showDate = this[SettingsKeys.SHOW_DATE] ?: DEFAULT_SHOW_DATE,
-    burnInShift = this[SettingsKeys.BURN_IN_SHIFT] ?: DEFAULT_BURN_IN_SHIFT
+    burnInShift = this[SettingsKeys.BURN_IN_SHIFT] ?: DEFAULT_BURN_IN_SHIFT,
+    powerButton = this[SettingsKeys.POWER_BUTTON] ?: DEFAULT_POWER_BUTTON
 ).sanitised()
 
 /**
@@ -64,6 +66,7 @@ fun MutablePreferences.writeChangedSettings(before: NightstandSettings, after: N
     writeIfChanged(SettingsKeys.CLOCK_BRIGHTNESS, before.clockBrightness, after.clockBrightness)
     writeIfChanged(SettingsKeys.SHOW_DATE, before.showDate, after.showDate)
     writeIfChanged(SettingsKeys.BURN_IN_SHIFT, before.burnInShift, after.burnInShift)
+    writeIfChanged(SettingsKeys.POWER_BUTTON, before.powerButton, after.powerButton)
 }
 
 private fun <T> MutablePreferences.writeIfChanged(key: Preferences.Key<T>, before: T, after: T) {

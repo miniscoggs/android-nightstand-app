@@ -79,8 +79,9 @@ Defaults: 15 s timeout, inside the window, phone on its stand.
 |---|---|---|---|---|---|
 | 3.1 | **[hands-on]** With the dream showing the background, tap once. | The clock fades in (about 300 ms) showing the current time, and ticks each second. | | | |
 | 3.2 | Wait without touching. | The clock fades out 15 s after the tap; the background stays. | | | |
-| 3.3 | Tap, wait about 10 s, tap again while the clock is Visible. | The timer restarts: the clock hides 15 s after the second tap, not the first. | | | |
-| 3.4 | Send 20 rapid taps (`adb shell input tap 540 1170` in a loop). | The clock shows and hides once, one timeout after the last tap; logcat shows no duplicate tickers, errors or crashes. | | | |
+| 3.3 | Tap, wait about 10 s, tap again while the clock is Visible; tap once more. | The second tap hides the clock at once; the third shows it for a full 15 s. | | | |
+| 3.3a | Double tap, with the clock showing and again with it hidden. | The lock screen appears both times. | | | |
+| 3.4 | Send 21 slow taps (`adb shell input tap 540 1170`, half a second apart). | The clock alternates between shown and hidden, then hides once after the timeout; logcat shows no duplicate tickers, errors or crashes. | | | |
 | 3.5 | Start and stop the dream 3 times, then check `adb logcat -d *:W` for the app's PID. | No crash, no "ViewTreeLifecycleOwner not found", no app warnings or errors. | | | |
 | 3.6 | **[hands-on]** Turn auto-rotate off, put the phone on its stand resting on a long edge, and tap. Repeat on the other long edge, then on both with auto-rotate on. | The clock reads upright along the long edge every time, not sideways or upside down. | | | |
 
@@ -90,6 +91,20 @@ Defaults: 15 s timeout, inside the window, phone on its stand.
 |---|---|---|---|---|---|
 | 4.1 | With the dream running, press the power button (or `adb shell input keyevent KEYCODE_POWER`). | The dream ends and the screen turns off; pressing again shows the lock screen. | | | |
 | 4.2 | **[hands-on]** With the dream running, unlock the phone (fingerprint, face or swipe). | The dream ends and the phone returns to normal use. | | | |
+
+### Power button
+
+Turn "Start with the power button" on, grant both permissions, and stay inside the hours.
+
+| # | Steps | Expected | Result | Date | Notes |
+|---|---|---|---|---|---|
+| 4a.1 | **[hands-on]** Charging and on a long edge, press the power button. | The screen goes off and Nightstand opens black within about 2 s; a tap shows the clock. | | | |
+| 4a.2 | Press the power button again. | The screen goes off and stays off. | | | |
+| 4a.3 | **[hands-on]** Press the power button while holding the phone, then put it on its stand within a minute. | Nightstand opens once the phone has rested for about a second. | | | |
+| 4a.4 | Press the power button while the screen saver is showing. | The screen goes off and stays off. | | | |
+| 4a.5 | Unplug while Nightstand is showing. | It closes after about 3 s. With no charger the power button only turns the screen off, and `adb shell dumpsys activity services dev.lewisscoging.nightstand` lists no service. | | | |
+| 4a.6 | Without opening the app, restart the phone, plug it in, wait a minute and repeat 4a.1. | It still works. | | | |
+| 4a.7 | Leave Nightstand showing past the end time. | The screen times out and stays off. | | | |
 
 ### Gates
 

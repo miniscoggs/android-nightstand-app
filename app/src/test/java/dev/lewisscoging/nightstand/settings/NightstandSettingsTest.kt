@@ -22,6 +22,7 @@ class NightstandSettingsTest {
         assertEquals(0.2f, defaults.clockBrightness, 0f)
         assertFalse(defaults.showDate)
         assertTrue(defaults.burnInShift)
+        assertFalse(defaults.powerButton)
     }
 
     @Test
@@ -108,6 +109,7 @@ class NightstandSettingsTest {
             backgroundColor = BackgroundColor.DEEP_RED,
             showDate = true,
             burnInShift = false,
+            powerButton = true,
             clockTimeoutSeconds = 0
         )
         assertEquals(settings.copy(clockTimeoutSeconds = 5), settings.sanitised())

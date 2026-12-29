@@ -99,6 +99,9 @@ class SettingsRepositoryTest {
     fun burnInShiftRoundTrips() = assertRoundTrips(NightstandSettings(burnInShift = false))
 
     @Test
+    fun powerButtonRoundTrips() = assertRoundTrips(NightstandSettings(powerButton = true))
+
+    @Test
     fun unknownEnumNamesFallBackToTheDefaults() = repositoryTest { store, repository ->
         store.edit {
             it[SettingsKeys.HOUR_FORMAT] = "H36"
