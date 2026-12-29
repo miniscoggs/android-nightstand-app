@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import dev.lewisscoging.nightstand.R
+import dev.lewisscoging.nightstand.settings.components.ClickableRow
 import dev.lewisscoging.nightstand.settings.components.SectionHeader
 import dev.lewisscoging.nightstand.settings.components.SliderRow
 import dev.lewisscoging.nightstand.settings.components.SwitchRow
@@ -27,13 +28,19 @@ const val CLOCK_TIMEOUT_SLIDER_STEPS =
 private val clockTimeoutSliderRange =
     MIN_CLOCK_TIMEOUT_SECONDS.toFloat()..MAX_CLOCK_TIMEOUT_SECONDS.toFloat()
 
-fun LazyListScope.behaviourSection(settings: NightstandSettings, onUpdate: SettingsUpdate) {
+fun LazyListScope.behaviourSection(
+    settings: NightstandSettings,
+    aod: AodState,
+    onUpdate: SettingsUpdate
+) {
     item { SectionHeader(title = stringResource(R.string.settings_behaviour_header)) }
+    if (aod.locksTimes) item { AodLockRow(aod) }
     item {
         TimeRow(
             title = stringResource(R.string.settings_start_time_title),
             minutesOfDay = settings.startTime,
             is24Hour = systemIs24Hour(),
+            enabled = !aod.locksTimes,
             onTimeChange = { minutes -> onUpdate { it.copy(startTime = minutes) } }
         )
     }
@@ -42,6 +49,7 @@ fun LazyListScope.behaviourSection(settings: NightstandSettings, onUpdate: Setti
             title = stringResource(R.string.settings_end_time_title),
             minutesOfDay = settings.endTime,
             is24Hour = systemIs24Hour(),
+            enabled = !aod.locksTimes,
             onTimeChange = { minutes -> onUpdate { it.copy(endTime = minutes) } }
         )
     }
@@ -59,6 +67,24 @@ fun LazyListScope.behaviourSection(settings: NightstandSettings, onUpdate: Setti
             onCheckedChange = { checked -> onUpdate { it.copy(requireLandscape = checked) } }
         )
     }
+}
+
+/** Says why the times are locked and opens the page where Always On Display can be turned off. */
+@Composable
+private fun AodLockRow(aod: AodState, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    ClickableRow(
+        title = stringResource(R.string.settings_aod_lock_title),
+        summary = stringResource(
+            if (aod is AodState.Scheduled) {
+                R.string.settings_aod_lock_scheduled
+            } else {
+                R.string.settings_aod_lock_on
+            }
+        ),
+        onClick = { openAodSettings(context) },
+        modifier = modifier
+    )
 }
 
 @Composable

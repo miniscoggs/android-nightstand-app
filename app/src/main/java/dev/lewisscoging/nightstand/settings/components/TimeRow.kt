@@ -19,13 +19,15 @@ import dev.lewisscoging.nightstand.core.MINUTES_PER_HOUR
 import dev.lewisscoging.nightstand.core.minutesOfDayToLocalTime
 
 /** A row showing a minutes-of-day value that opens a Material 3 time picker when tapped. */
+@Suppress("LongParameterList") // plain row options, clearer named at the call site
 @Composable
 fun TimeRow(
     title: String,
     minutesOfDay: Int,
     is24Hour: Boolean,
     onTimeChange: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
 ) {
     var showPicker by rememberSaveable { mutableStateOf(false) }
     ClickableRow(
@@ -33,7 +35,8 @@ fun TimeRow(
         summary = formatClock(minutesOfDayToLocalTime(minutesOfDay), is24Hour),
         onClickLabel = stringResource(R.string.settings_time_change_action, title),
         onClick = { showPicker = true },
-        modifier = modifier
+        modifier = modifier,
+        enabled = enabled
     )
     if (showPicker) {
         TimePickerAlertDialog(

@@ -66,6 +66,8 @@ Fill in Result (`Pass` / `Fail`), Date and Notes as each item is run. Note which
 | # | Steps | Expected | Result | Date | Notes |
 |---|---|---|---|---|---|
 | 2.1 | Plug in the charger, leave the phone untouched, wait for the system screen timeout. | The dream starts after the timeout (not on plug-in), showing the background only, with no clock. | | | |
+| 2.1a | **[hands-on]** Repeat 2.1 with Always On Display off, always on, on tap and on a schedule. After each, open Nightstand. | "Last started" in the screen saver check shows the time of the test, and the Always On Display line matches the phone's setting. | | | |
+| 2.1b | Leave the dream running for ten minutes, then tap. | The clock shows, not the lock screen. | | | |
 | 2.2 | Unplug the charger and wait for the screen timeout. | The dream does not start; the screen turns off normally. | | | |
 | 2.3 | Start the dream with the adb start command while charging. | The dream starts immediately, background only. | | | |
 

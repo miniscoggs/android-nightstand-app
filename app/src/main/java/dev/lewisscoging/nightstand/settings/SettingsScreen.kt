@@ -11,9 +11,13 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.lewisscoging.nightstand.R
@@ -28,6 +32,13 @@ fun SettingsScreen(
     viewModel: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory)
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    var phoneStatus by remember { mutableStateOf(readPhoneStatus(context)) }
+    // Read again on every return, because the user changes these in the phone's own settings.
+    LifecycleResumeEffect(context) {
+        phoneStatus = readPhoneStatus(context)
+        onPauseOrDispose {}
+    }
     val snackbarHostState = remember { SnackbarHostState() }
     val saveFailedMessage = stringResource(R.string.settings_save_failed)
     LaunchedEffect(viewModel, saveFailedMessage) {
@@ -35,6 +46,7 @@ fun SettingsScreen(
     }
     SettingsContent(
         settings = settings,
+        phoneStatus = phoneStatus,
         onUpdate = viewModel::update,
         snackbarHostState = snackbarHostState,
         modifier = modifier
@@ -45,6 +57,7 @@ fun SettingsScreen(
 @Composable
 private fun SettingsContent(
     settings: NightstandSettings?,
+    phoneStatus: PhoneStatus,
     onUpdate: SettingsUpdate,
     snackbarHostState: SnackbarHostState,
     modifier: Modifier = Modifier
@@ -58,6 +71,7 @@ private fun SettingsContent(
         if (settings == null) return@Scaffold
         LazyColumn(contentPadding = innerPadding) {
             item { SetupCard() }
+            item { StatusCard(status = phoneStatus) }
             item {
                 SwitchRow(
                     title = stringResource(R.string.settings_enabled_title),
@@ -66,7 +80,11 @@ private fun SettingsContent(
                     onCheckedChange = { checked -> onUpdate { it.copy(enabled = checked) } }
                 )
             }
-            behaviourSection(settings = settings, onUpdate = onUpdate)
+            behaviourSection(
+                settings = settings.withAodHours(phoneStatus.aod),
+                aod = phoneStatus.aod,
+                onUpdate = onUpdate
+            )
             appearanceSection(settings = settings, onUpdate = onUpdate)
         }
     }

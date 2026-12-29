@@ -9,6 +9,24 @@
     <!-- provisional One UI wording until the real path and label are confirmed on the phone -->
     <string name="setup_screen_saver_menu_path">Settings &gt; Display &gt; Screen saver</string>
     <string name="setup_while_charging_label">\"While charging\"</string>
+    <string name="status_title">Screen saver check</string>
+    <string name="status_screen_saver_on">Screen saver on: %1$s</string>
+    <string name="status_nightstand_selected">Nightstand selected: %1$s</string>
+    <string name="status_starts_on_charge">Starts while charging: %1$s</string>
+    <string name="status_charging">Charging now: %1$s</string>
+    <string name="status_aod">Always On Display: %1$s (%2$s)</string>
+    <string name="status_last_started">Last started: %1$s</string>
+    <string name="status_last_stopped">Last stopped: %1$s</string>
+    <string name="status_yes">Yes</string>
+    <string name="status_no">No</string>
+    <string name="status_unknown">Unknown</string>
+    <string name="status_none">Not recorded</string>
+    <string name="status_aod_off">Off</string>
+    <string name="status_aod_on">On</string>
+    <string name="status_aod_scheduled">On a schedule</string>
+    <string name="settings_aod_lock_title">Times locked by Always On Display</string>
+    <string name="settings_aod_lock_on">Turn Always On Display off to change these times. Tap to open the settings.</string>
+    <string name="settings_aod_lock_scheduled">Nightstand runs in the hours Always On Display is off. Turn it off to choose your own times. Tap to open the settings.</string>
     <string name="settings_enabled_title">Nightstand mode</string>
     <string name="settings_enabled_summary">Show the clock when you tap the screen saver</string>
     <string name="settings_save_failed">Could not save the setting. Try again.</string>

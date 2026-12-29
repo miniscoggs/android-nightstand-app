@@ -20,12 +20,15 @@ import dev.lewisscoging.nightstand.clock.ClockFace
 import dev.lewisscoging.nightstand.core.quarterTurnsToUpright
 import dev.lewisscoging.nightstand.core.systemNowProvider
 import dev.lewisscoging.nightstand.settings.SettingsRepository
+import dev.lewisscoging.nightstand.settings.readAodState
 import dev.lewisscoging.nightstand.settings.settingsDataStore
+import dev.lewisscoging.nightstand.settings.withAodHours
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.map
 
 private const val DATE_SKELETON = "EEEdMMM"
 
@@ -42,12 +45,15 @@ class NightstandDreamService : DreamService() {
         super.onAttachedToWindow()
         isInteractive = true
         isFullscreen = true
-        isScreenBright = false
+        // Holds the screen on; without it the phone may end the screen saver outside a preview.
+        isScreenBright = true
+        val aod = readAodState(this)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         dreamScope = scope
         val controller = DreamController(
             scope = scope,
-            settings = SettingsRepository(applicationContext.settingsDataStore).settings,
+            settings = SettingsRepository(applicationContext.settingsDataStore).settings
+                .map { it.withAodHours(aod) },
             nowProvider = systemNowProvider,
             systemIs24Hour = { DateFormat.is24HourFormat(this) },
             datePattern = { DateFormat.getBestDateTimePattern(Locale.getDefault(), DATE_SKELETON) },
@@ -65,9 +71,11 @@ class NightstandDreamService : DreamService() {
     override fun onDreamingStarted() {
         super.onDreamingStarted()
         dreamLifecycleOwner.onDreamingStarted()
+        DreamLog(this).recordStarted(System.currentTimeMillis())
     }
 
     override fun onDreamingStopped() {
+        DreamLog(this).recordStopped(System.currentTimeMillis())
         dreamLifecycleOwner.onDreamingStopped()
         super.onDreamingStopped()
     }
