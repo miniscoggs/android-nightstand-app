@@ -15,9 +15,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
-/** The button on a [NoticeCard]. */
-class NoticeAction(val label: String, val onClick: () -> Unit)
-
 /** A banner for something to read or act on; [warning] marks what stops Nightstand working. */
 @Composable
 fun NoticeCard(
