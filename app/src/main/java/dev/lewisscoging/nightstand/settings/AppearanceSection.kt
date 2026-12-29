@@ -72,6 +72,14 @@ fun LazyListScope.appearanceSection(settings: NightstandSettings, onUpdate: Sett
     }
     item {
         SwitchRow(
+            title = stringResource(R.string.settings_show_alarm_title),
+            summary = stringResource(R.string.settings_show_alarm_summary),
+            checked = settings.showAlarm,
+            onCheckedChange = { checked -> onUpdate { it.copy(showAlarm = checked) } }
+        )
+    }
+    item {
+        SwitchRow(
             title = stringResource(R.string.settings_burn_in_shift_title),
             summary = stringResource(R.string.settings_burn_in_shift_summary),
             checked = settings.burnInShift,

@@ -84,14 +84,14 @@ private fun SettingsContent(
                     onCheckedChange = { checked -> onUpdate { it.copy(enabled = checked) } }
                 )
             }
-            behaviourSection(
-                settings = settings.withAodHours(phoneStatus.aod),
-                aod = phoneStatus.aod,
-                onUpdate = onUpdate
-            )
             powerButtonSection(
                 settings = settings,
                 phoneStatus = phoneStatus,
+                onUpdate = onUpdate
+            )
+            behaviourSection(
+                settings = settings.withAodHours(phoneStatus.aod),
+                aod = phoneStatus.aod,
                 onUpdate = onUpdate
             )
             appearanceSection(settings = settings, onUpdate = onUpdate)

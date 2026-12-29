@@ -4,6 +4,7 @@ import dev.lewisscoging.nightstand.clock.formatClock
 import dev.lewisscoging.nightstand.clock.formatDate
 import dev.lewisscoging.nightstand.clock.resolveUse24Hour
 import dev.lewisscoging.nightstand.clock.toClockStyle
+import dev.lewisscoging.nightstand.clock.upcomingAlarmTime
 import dev.lewisscoging.nightstand.core.BurnInOffset
 import dev.lewisscoging.nightstand.core.NowProvider
 import dev.lewisscoging.nightstand.core.RestingEdge
@@ -53,6 +54,8 @@ internal fun millisUntilNextMinute(now: ZonedDateTime): Long =
  * Framework-free clock logic: a tap shows the clock while every gate is open and another hides it.
  * It ticks each second while visible and also hides after the timeout or as soon as a gate closes.
  */
+// Each parameter is a separate thing the logic reads, and the tests fake them one at a time.
+@Suppress("LongParameterList")
 @OptIn(ExperimentalCoroutinesApi::class)
 class DreamController(
     private val scope: CoroutineScope,
@@ -60,7 +63,8 @@ class DreamController(
     private val nowProvider: NowProvider,
     private val systemIs24Hour: () -> Boolean,
     private val datePattern: () -> String,
-    restingEdges: Flow<RestingEdge>
+    restingEdges: Flow<RestingEdge>,
+    private val nextAlarmMillis: () -> Long? = { null }
 ) {
     private val latestSettings: StateFlow<NightstandSettings?> =
         settings.stateIn(scope, SharingStarted.Eagerly, null)
@@ -192,11 +196,17 @@ class DreamController(
         } else {
             null
         }
+        val alarmText = if (currentSettings.showAlarm) {
+            upcomingAlarmTime(now, nextAlarmMillis())?.let { formatClock(it, use24Hour) }
+        } else {
+            null
+        }
         mutableUiState.update { state ->
             state.copy(
                 clockVisible = true,
                 timeText = timeText,
                 dateText = dateText,
+                alarmText = alarmText,
                 style = currentSettings.toClockStyle(burnInOffsetAt(now))
             )
         }

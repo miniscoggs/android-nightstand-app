@@ -12,6 +12,7 @@ const val DEFAULT_CLOCK_BRIGHTNESS = 0.2f
 const val DEFAULT_SHOW_DATE = false
 const val DEFAULT_BURN_IN_SHIFT = true
 const val DEFAULT_POWER_BUTTON = false
+const val DEFAULT_SHOW_ALARM = true
 
 val DEFAULT_HOUR_FORMAT = HourFormat.SYSTEM
 val DEFAULT_CLOCK_FONT = ClockFont.SYSTEM
@@ -49,7 +50,8 @@ data class NightstandSettings(
     val clockBrightness: Float = DEFAULT_CLOCK_BRIGHTNESS,
     val showDate: Boolean = DEFAULT_SHOW_DATE,
     val burnInShift: Boolean = DEFAULT_BURN_IN_SHIFT,
-    val powerButton: Boolean = DEFAULT_POWER_BUTTON
+    val powerButton: Boolean = DEFAULT_POWER_BUTTON,
+    val showAlarm: Boolean = DEFAULT_SHOW_ALARM
 ) {
     /** A copy with every ranged value clamped into its allowed range. */
     fun sanitised(): NightstandSettings = copy(

@@ -10,6 +10,7 @@ data class DreamUiState(
     val clockVisible: Boolean = false,
     val timeText: String = "",
     val dateText: String? = null,
+    val alarmText: String? = null,
     val restingEdge: RestingEdge = RestingEdge.UNKNOWN,
     val style: ClockStyle = NightstandSettings().toClockStyle(NO_BURN_IN_OFFSET)
 )

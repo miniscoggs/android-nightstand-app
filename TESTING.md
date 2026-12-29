@@ -81,6 +81,8 @@ Defaults: 15 s timeout, inside the window, phone on its stand.
 | 3.1 | **[hands-on]** With the dream showing the background, tap once. | The clock fades in (about 300 ms) showing the current time, and ticks each second. | | | |
 | 3.2 | Wait without touching. | The clock fades out 15 s after the tap; the background stays. | | | |
 | 3.3 | Tap, wait about 10 s, tap again while the clock is Visible; tap once more. | The second tap hides the clock at once; the third shows it for a full 15 s. | | | |
+| 3.2a | **[hands-on]** View the clock in landscape with each font, with and without the date and alarm line. | The time nearly fills the screen and nothing is cut off. | | | |
+| 3.2b | Set an alarm for tomorrow morning with "Show next alarm" on, then show the clock. Repeat with the alarm off, and with one more than 25 hours away. | "Alarm" and its time show under the clock only for the alarm within 25 hours. | | | |
 | 3.3a | Double tap, with the clock showing and again with it hidden. | The lock screen appears both times. | | | |
 | 3.4 | Send 21 slow taps (`adb shell input tap 540 1170`, half a second apart). | The clock alternates between shown and hidden, then hides once after the timeout; logcat shows no duplicate tickers, errors or crashes. | | | |
 | 3.5 | Start and stop the dream 3 times, then check `adb logcat -d *:W` for the app's PID. | No crash, no "ViewTreeLifecycleOwner not found", no app warnings or errors. | | | |

@@ -14,7 +14,8 @@ import androidx.compose.ui.res.stringResource
 import dev.lewisscoging.nightstand.R
 import dev.lewisscoging.nightstand.clock.formatClock
 import dev.lewisscoging.nightstand.core.minutesOfDayToLocalTime
-import dev.lewisscoging.nightstand.settings.components.ClickableRow
+import dev.lewisscoging.nightstand.settings.components.NoticeAction
+import dev.lewisscoging.nightstand.settings.components.NoticeCard
 import dev.lewisscoging.nightstand.settings.components.SectionHeader
 import dev.lewisscoging.nightstand.settings.components.SliderRow
 import dev.lewisscoging.nightstand.settings.components.SwitchRow
@@ -36,7 +37,7 @@ fun LazyListScope.behaviourSection(
     onUpdate: SettingsUpdate
 ) {
     item { SectionHeader(title = stringResource(R.string.settings_behaviour_header)) }
-    if (aod.locksTimes) item { AodLockRow(aod) }
+    if (aod.locksTimes) item { AodNotice(aod) }
     item {
         TimeRow(
             title = stringResource(R.string.settings_start_time_title),
@@ -71,13 +72,13 @@ fun LazyListScope.behaviourSection(
     }
 }
 
-/** Says what Always On Display allows and opens the page where it can be changed. */
+/** Says what Always On Display allows, as a warning when it leaves Nightstand no hours at all. */
 @Composable
-private fun AodLockRow(aod: AodState, modifier: Modifier = Modifier) {
+private fun AodNotice(aod: AodState, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val is24Hour = systemIs24Hour()
     val scheduled = aod as? AodState.Scheduled
-    ClickableRow(
+    NoticeCard(
         title = if (scheduled != null) {
             stringResource(
                 R.string.settings_aod_scheduled_title,
@@ -87,15 +88,18 @@ private fun AodLockRow(aod: AodState, modifier: Modifier = Modifier) {
         } else {
             stringResource(R.string.settings_aod_on_title)
         },
-        summary = stringResource(
+        text = stringResource(
             if (scheduled != null) {
                 R.string.settings_aod_scheduled_summary
             } else {
                 R.string.settings_aod_on_summary
             }
         ),
-        onClick = { openAodSettings(context) },
-        modifier = modifier
+        modifier = modifier,
+        warning = scheduled == null,
+        action = NoticeAction(stringResource(R.string.notice_open_settings)) {
+            openAodSettings(context)
+        }
     )
 }
 

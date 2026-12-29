@@ -25,9 +25,12 @@
     <string name="status_aod_on">On</string>
     <string name="status_aod_scheduled">On a schedule</string>
     <string name="settings_aod_on_title">Nightstand will have no effect</string>
-    <string name="settings_aod_on_summary">Always On Display is on all day. Give it a schedule and Nightstand will run in its off hours, or turn it off to choose your own times. Tap to open the settings.</string>
+    <string name="settings_aod_on_summary">Always On Display is on all day. Give it a schedule and Nightstand will run in its off hours, or turn it off to choose your own times.</string>
     <string name="settings_aod_scheduled_title">Nightstand runs from %1$s to %2$s</string>
-    <string name="settings_aod_scheduled_summary">These are the hours Always On Display is off. Turn it off to choose your own times. Tap to open the settings.</string>
+    <string name="settings_aod_scheduled_summary">These are the hours Always On Display is off. Turn it off to choose your own times.</string>
+    <string name="notice_open_settings">Open settings</string>
+    <string name="notice_allow">Allow</string>
+    <string name="clock_alarm">Alarm %1$s</string>
     <string name="settings_enabled_title">Nightstand mode</string>
     <string name="settings_enabled_summary">Tap to show or hide the clock, double tap for the lock screen</string>
     <string name="settings_save_failed">Could not save the setting. Try again.</string>
@@ -47,10 +50,10 @@
     <string name="settings_power_button_header">Power button</string>
     <string name="settings_power_button_title">Start with the power button</string>
     <string name="settings_power_button_summary">While charging in your set hours, pressing the power button opens Nightstand. Press it again to turn the screen off.</string>
-    <string name="settings_allow_on_top_title">Permission needed: appear on top</string>
-    <string name="settings_allow_on_top_summary">Lets Nightstand open over the lock screen. If it is greyed out, open App info for Nightstand, tap the three dots and allow restricted settings first.</string>
-    <string name="settings_allow_background_title">Permission needed: run in the background</string>
-    <string name="settings_allow_background_summary">Lets Nightstand start when you plug in the charger. Nothing runs when the phone is not charging.</string>
+    <string name="settings_allow_on_top_title">Allow Nightstand to appear on top</string>
+    <string name="settings_allow_on_top_summary">The power button will not open Nightstand without this. If it is greyed out, open App info for Nightstand, tap the three dots and allow restricted settings first.</string>
+    <string name="settings_allow_background_title">Allow Nightstand to run in the background</string>
+    <string name="settings_allow_background_summary">Without this Nightstand may not be ready when you plug in. Nothing runs when the phone is not charging.</string>
     <string name="standby_channel_name">Charging</string>
     <string name="standby_notification_title">Nightstand is ready while charging</string>
     <string name="settings_appearance_header">Appearance</string>
@@ -79,6 +82,8 @@
     <string name="settings_clock_brightness_value">%1$d%%</string>
     <string name="settings_show_date_title">Show date</string>
     <string name="settings_show_date_summary">Show a small date line under the clock</string>
+    <string name="settings_show_alarm_title">Show next alarm</string>
+    <string name="settings_show_alarm_summary">Show the time of your next alarm under the clock, if it rings within 25 hours</string>
     <string name="settings_burn_in_shift_title">Burn-in protection</string>
     <string name="settings_burn_in_shift_summary">Move the clock slightly each minute to protect the screen</string>
 </resources>
