@@ -24,6 +24,8 @@
     <string name="status_nightstand_selected">Nightstand selected: %1$s</string>
     <string name="status_starts_on_charge">Starts while charging: %1$s</string>
     <string name="status_charging">Charging now: %1$s</string>
+    <string name="status_on_top">Allowed to appear on top: %1$s</string>
+    <string name="status_background">Allowed to run in the background: %1$s</string>
     <string name="status_aod">Always On Display: %1$s (%2$s)</string>
     <string name="status_last_started">Last started: %1$s</string>
     <string name="status_last_stopped">Last stopped: %1$s</string>

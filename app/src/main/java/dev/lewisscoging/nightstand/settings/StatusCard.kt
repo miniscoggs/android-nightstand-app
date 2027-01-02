@@ -27,6 +27,8 @@ fun StatusCard(status: PhoneStatus, modifier: Modifier = Modifier) {
         stringResource(R.string.status_nightstand_selected, yesNo(status.nightstandSelected)),
         stringResource(R.string.status_starts_on_charge, yesNo(status.startsOnCharge)),
         stringResource(R.string.status_charging, yesNo(status.charging)),
+        stringResource(R.string.status_on_top, yesNo(status.canAppearOnTop)),
+        stringResource(R.string.status_background, yesNo(status.canRunInBackground)),
         stringResource(R.string.status_aod, aodLabel(status.aod), status.aodRawValues),
         stringResource(R.string.status_last_started, timeLabel(context, status.lastStartedMillis)),
         stringResource(R.string.status_last_stopped, timeLabel(context, status.lastStoppedMillis))
